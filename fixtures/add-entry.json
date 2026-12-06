@@ -13,6 +13,7 @@
           "kind": "capture",
           "ref": "CAP-128",
           "url": "https://app.example/dashboard/captures/c_128?workspace=w_stride",
+          "badge": "https://app.example/badge/c2FtcGxlLXJlZi1iYWRnZS1zaWduYXR1.svg?t=CAP-128&c=8f48c2",
           "title": "Sale badge overlaps the price",
           "note": "On narrow screens the red badge sits on top of the price.",
           "attachments": [
@@ -39,12 +40,16 @@
       "source": {
         "name": "Capture Desk"
       },
+      "reporter": {
+        "name": "Sam Rivera"
+      },
       "title": "Sale badge overlaps the price",
       "description": "On narrow screens the red badge sits on top of the price.",
       "labels": [
         {
           "name": "ui",
-          "color": "coral"
+          "color": "#f28b6b",
+          "badge": "https://app.example/badge/c2FtcGxlLWJhZGdlLXNpZ25hdHVyZTAx.svg?t=ui&c=f28b6b"
         }
       ]
     },

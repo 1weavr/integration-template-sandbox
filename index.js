@@ -47,16 +47,30 @@ export async function addEntry(input, host) {
 }
 
 /**
- * The entry's text, laid out from the report: each capture's note and a link back to it. Your tool decides how it
+ * The entry's text, laid out from the report as Markdown: each capture's note, then three closing lines: who reported
+ * it, where it came from, and each capture's reference as a badge that links back to it. Your tool decides how it
  * looks; the report also carries the page, labels and pictures if you want them.
  */
 function bodyOf(report) {
-  return report.items.map((item) => [
-    report.items.length > 1 ? `${item.ref} ${item.title}` : '',
+  const sections = report.items.map((item) => [
+    report.items.length > 1 ? `${linkText(item.ref)} ${plain(item.title)}` : '',
     item.note,
-    `Open ${item.ref} in ${report.source.name}: ${item.url}`,
-  ].filter(Boolean).join('\n\n')).join('\n\n');
+  ].filter(Boolean).join('\n\n'));
+  // three lines joined by Markdown's hard break (a trailing backslash), so they stay one block
+  const footer = [
+    `Reported by ${plain(report.reporter.name)}\\`,
+    `From ${plain(report.source.name)}, project ${plain(report.project.name)}\\`,
+    report.items.map((i) => `[![${linkText(i.ref)}](${href(i.badge)})](${href(i.url)})`).join(' '),
+  ].join('\n');
+  return [...sections, footer].join('\n\n');
 }
+
+/** Words on one line as written: whitespace folded, Markdown and HTML marks escaped, and `@` kept from mentioning anyone. */
+const plain = (s) => String(s).replace(/\s+/g, ' ').trim().replace(/[\\`*_{}[\]()<>#+!|~&]/g, '\\$&').replace(/@/g, '@\u200b');
+/** Link text as written: brackets and backslashes escaped so it cannot close the link early. */
+const linkText = (s) => String(s).replace(/[\\[\]]/g, '\\$&');
+/** An address inside `(…)`: spaces, parentheses, quotes and angle brackets encoded so it cannot end early. */
+const href = (url) => String(url).replace(/[\s()"<>]/g, (c) => ({ '(': '%28', ')': '%29' })[c] ?? encodeURIComponent(c));
 
 /** `send.find`: an entry an earlier try already made, found by its marker, so a retry never adds it twice. */
 export async function findEntry(input, host) {
