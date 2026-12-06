@@ -41,9 +41,21 @@ export async function addEntry(input, host) {
   const picture = item?.attachments?.find((a) => a.role === 'crop')?.url ?? null;
   const made = await call(host, `/pages/${encodeURIComponent(input.target.id)}/entries`, {
     method: 'POST',
-    json: { title: input.values.title, body: input.markdown, picture, marker: input.marker },
+    json: { title: input.values.title, body: bodyOf(input.report), picture, marker: input.marker },
   });
   return { outcome: 'entry', target: input.target.id, ref: { scheme: 'id', id: made.id }, url: made.url };
+}
+
+/**
+ * The entry's text, laid out from the report: each capture's note and a link back to it. Your tool decides how it
+ * looks; the report also carries the page, labels and pictures if you want them.
+ */
+function bodyOf(report) {
+  return report.items.map((item) => [
+    report.items.length > 1 ? `${item.ref} ${item.title}` : '',
+    item.note,
+    `Open ${item.ref} in ${report.source.name}: ${item.url}`,
+  ].filter(Boolean).join('\n\n')).join('\n\n');
 }
 
 /** `send.find`: an entry an earlier try already made, found by its marker, so a retry never adds it twice. */
