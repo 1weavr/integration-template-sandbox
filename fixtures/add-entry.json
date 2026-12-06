@@ -10,6 +10,8 @@
       "items": [
         {
           "itemId": "c_128",
+          "ref": "CAP-128",
+          "url": "https://app.example/dashboard/captures/c_128?workspace=w_stride",
           "kind": "capture",
           "title": "Sale badge overlaps the price",
           "note": "On narrow screens the red badge sits on top of the price.",
@@ -41,7 +43,10 @@
           "name": "ui",
           "color": "coral"
         }
-      ]
+      ],
+      "source": {
+        "name": "Capture Desk"
+      }
     },
     "markdown": "On narrow screens the red badge sits on top of the price.\n\n![crop](https://files.example/a/c_128/crop.png)\n\nPage: https://stride.shop/sale",
     "outcome": "entry",
